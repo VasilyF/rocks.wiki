@@ -107,3 +107,50 @@ Occasionally, it is a good idea to push your local branch changes up to github. 
 ```shell script
 $ git push
 ```
+
+## Merging In Upstream Changes
+
+After you are done implementing your feature, and before making a pull request it is good to incorporate the other changes made to the upstream dev while you were working on your issue. One strategy to do this is to merge the changes from the github dev branch into your local feature branch (12-create-wiki-outline):
+
+```shell script
+$ git pull origin dev
+From github.com:VasilyF/rocks
+ * branch            dev        -> FETCH_HEAD
+Already up to date.
+```
+
+Hopefully, changes can be merged seamlessly by git, however sometimes there will be merge conflicts and git will tell you to resolve the conflicts and then make a commit. This is usually easier to do with an IDE. If ever you encounter a merge conflict and want to abort:
+
+```shell script
+$ git merge --abort
+```
+
+Make sure after the merge that you check that your feature still works as intended.
+
+## Making a Pull Request
+
+Make sure that the latest version of your feature branch is pushed to github:
+
+```shell script
+$ git push
+```
+
+Then, go on github, in the `Pull requests` tab select `new pull request` select the base branch as 'dev' and the compare branch as your feature branch (note: do not make a pull request directly into master). In the pull request description add `closes #12` with the issue number that you have been working on. This will trigger github to automatically delete the upstream branch once changes have been merged in. Conventionally feature branches aren't kept around after their changes have been incorporated - this could also be done manually.
+
+You would have to wait for approval from a reviewer before being able to merge your changes. Once changes are merged and the upstream branch is deleted you can get rid of the reference to the upstream branch on your local machine (origin/12-create-wiki-outline):
+
+```shell script
+$ git fetch --prune
+From github.com:VasilyF/rocks
+ - [deleted]         (none)     -> origin/12-create-wiki-outline
+```
+
+You may also delete the feature branch once you are done with it:
+
+```shell script
+$ git checkout dev
+Switched to branch 'dev'
+Your branch is up to date with 'origin/dev'.
+$ git branch -d 12-create-wiki-outline
+Deleted branch 12-create-wiki-outline
+```
