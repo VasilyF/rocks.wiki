@@ -1,5 +1,3 @@
-# Navigating this Github Repository
-
 This document briefly describes the aspects of github that are used for this project and where to look to find what you need.
 
 ## Issues
