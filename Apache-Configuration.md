@@ -1,5 +1,3 @@
-# Apache Configuration
-
 This document gives an overview of configuration directives used in the general Apache 
 [configuration file](../apache/general/apache2-general.conf) as well as the corresponding module that 
 uses the directive.
