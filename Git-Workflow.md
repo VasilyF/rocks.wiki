@@ -3,8 +3,8 @@ This document describes the common workflow for using git version control to wor
 **Note:** it is assumed git is already installed, and that you have cloned the repository onto your computer otherwise see the [README](https://github.com/VasilyF/rocks/blob/master/README.md).
 
 Here are a few beginner-friendly resources to learn about git:
-* TODO - youtube
-* TODO - atlassian
+* [Git and Github for Poets](https://www.youtube.com/playlist?list=PLRqwX-V7Uu6ZF9C0YMKuns9sLDzK6zoiV)
+* [Atlassian](https://www.atlassian.com/git)
 
 # What you should have
 
